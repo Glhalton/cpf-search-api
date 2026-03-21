@@ -1,8 +1,41 @@
 import Fastify from "fastify";
 import routes from "./app.js";
+import { fastifySwagger } from "@fastify/swagger";
+import { fastifySwaggerUi } from "@fastify/swagger-ui";
 
-const app = Fastify({
-  //   logger: true,
+const app = Fastify();
+
+await app.register(fastifySwagger, {
+  openapi: {
+    info: {
+      title: "CPF Search API",
+      description: "API para consulta de CPF",
+      version: "1.0.0",
+    },
+  },
+});
+
+await app.register(fastifySwaggerUi, {
+  routePrefix: "/documentation",
+  uiConfig: {
+    docExpansion: "full",
+    deepLinking: false,
+  },
+  uiHooks: {
+    onRequest: function (request, reply, next) {
+      next();
+    },
+    preHandler: function (request, reply, next) {
+      next();
+    },
+  },
+  staticCSP: true,
+  transformStaticCSP: (header) => header,
+  transformSpecification: (swaggerObject, request, reply) => {
+    return swaggerObject;
+  },
+  transformSpecificationClone: true,
+  theme: {},
 });
 
 app.register(routes);
