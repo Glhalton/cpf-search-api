@@ -1,10 +1,10 @@
 import z from "zod";
 
-const getCpfSchema = z.object({
+export const getCpfSchema = z.object({
   cpf: z.string().max(11),
 });
 
-const getCpfResponseSchema = z.object({
+export const getCpfResponseSchema = z.object({
   cpf: z.string(),
   name: z.string(),
   nameUpper: z.string(),
